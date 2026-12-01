@@ -1,0 +1,35 @@
+#!/bin/sh
+# vz-tmux-view -- tmux のペインを Emacs(vz-tmux.el)でリードオンリー表示する
+#
+# Copyright (c) 2026 Yoh-ichi Matsuda
+# SPDX-License-Identifier: MIT  (全文はリポジトリの LICENSE-MIT を参照)
+# Anthropic の Claude の支援を受けて作成。
+# vz-el-revived: https://github.com/kittyfreak/vz-el-revived
+#
+# 使い方:
+#   vz-tmux-view [ペインID]      GUI など起動中の Emacs に表示する
+#   vz-tmux-view -p [ペインID]   この端末に Emacs のフレームを開く
+#                                (tmux display-popup の中で使う)
+# ペインIDを省略すると、いま tmux で選択されているペインを使う。
+# Emacs 側で (server-start) と (require 'vz-tmux) が必要。
+
+popup=nil
+if [ "$1" = "-p" ]; then
+    popup=t
+    shift
+fi
+
+pane=${1:-$(tmux display-message -p '#{pane_id}')}
+
+case "$pane" in
+    %[0-9]*) ;;
+    *) echo "vz-tmux-view: ペインIDが不正です: $pane" >&2; exit 1 ;;
+esac
+
+expr="(vz-tmux-capture \"$pane\" $popup)"
+
+if [ "$popup" = t ]; then
+    exec emacsclient -u -t -e "$expr"
+else
+    exec emacsclient -u -n -e "$expr"
+fi
