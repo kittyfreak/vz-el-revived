@@ -3,7 +3,7 @@
 Vz エディタ風のキー操作を Emacs で実現する Emacs Lisp パッケージ **vz.el** を、現在の Emacs(29/30)で使えるように修正・機能追加したものです。
 
 - 原作: vz.el version 0.7.4(1996年1月16日)古江 秀之 氏 作
-- 本パッケージ: version **0.7.4+rev0.1**(2026年12月1日)松田 陽一 (Yoh-ichi Matsuda) 改変
+- 本パッケージ: version **0.7.4+rev0.2**(2026年12月1日)松田 陽一 (Yoh-ichi Matsuda) 改変
 
 > [!NOTE]
 > 2026年の修正・機能追加は、Anthropic の AI アシスタント **Claude** の支援を受けて行いました。不具合の原因究明、修正、新機能のコードの作成、動作確認の多くは Claude によるものです。
@@ -183,6 +183,7 @@ vz-mode のキー操作は、原作の Vz 風の割り当てです。キーの�
 | `ESC s` | ファイルに保存 |
 
 - 取り込めるのは tmux の履歴の範囲(既定 2000 行)までです。増やすには `~/.tmux.conf` に `set -g history-limit 50000` などを加えます。
+- ポップアップ(`prefix V`)では、Emacs の色の設定ではなく端末の文字色・背景色で表示します。Emacs の背景を白系にしていると、端末のカーソルが見えなくなるためです。Emacs の色で表示したい場合は `(setq vz-tmux-popup-use-terminal-colors nil)` とします。
 - 端末では `Shift+ESC` を `ESC` と区別できないため、端末版の Emacs では `ESC v` を使ってください。
 - Emacs と tmux が別のソケットで動いている場合(`tmux -L` など)は、`vz-tmux-global-args` で指定します。
 

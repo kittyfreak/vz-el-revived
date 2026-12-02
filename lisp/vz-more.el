@@ -1,6 +1,6 @@
 ;;; -*- Emacs-Lisp -*-
 ;;; vz-more.el
-;;; version 0.7.4+rev0.1   (2026.12.01, vz-el-revived)
+;;; version 0.7.4+rev0.2   (2026.12.01, vz-el-revived)
 ;;;   原作: version 0.7.4   (95.1.16)
 ;;; Copyright (C) 1994, 1995, 1996
 ;;; 古江 秀之 (PXB04553@niftyserve.or.jp)

@@ -1,6 +1,6 @@
 ;;; -*- Emacs-Lisp -*-
 ;;; vz-tmux.el --- tmux のペインの内容を vz-mode でリードオンリー表示する
-;;; version 0.1   (2026.12.01, vz-el-revived)
+;;; version 0.1.1   (2026.12.01, vz-el-revived)
 ;;;
 ;;; Copyright (c) 2026 Yoh-ichi Matsuda
 ;;; SPDX-License-Identifier: MIT
@@ -63,6 +63,11 @@
 (defvar vz-tmux-capture-args '("-p" "-J" "-S" "-")
   "*capture-pane に渡す引数。
 -p 標準出力へ / -J 端末幅で折り返された行をつなぐ / -S - 履歴の先頭から")
+
+(defvar vz-tmux-popup-use-terminal-colors t
+  "*non-nil なら、ポップアップ(端末のフレーム)では端末の文字色・背景色を使う。
+GUI 向けに Emacs の背景を白系にしていると、端末のフレームも白地になり、
+端末のカーソル(白系)が見えなくなるため。nil なら Emacs の設定どおり。")
 
 ;;;
 ;;; 内部変数
@@ -191,7 +196,15 @@ q で閉じたときにフレームも閉じる(tmux display-popup から使う�
     (skip-chars-backward "\n")
     (forward-line 0)
     (ignore-errors (recenter -1))
-    (if popup (set-frame-parameter nil 'vz-tmux-popup t))
+    (when popup
+      (set-frame-parameter nil 'vz-tmux-popup t)
+      ;; 端末のフレームでは、このフレームに限り既定の色を端末の色にする
+      ;; (added 2026.12.01: 白地になってカーソルが見えなかった件)
+      (and vz-tmux-popup-use-terminal-colors
+	   (not (display-graphic-p))
+	   (set-face-attribute 'default (selected-frame)
+			       :foreground "unspecified-fg"
+			       :background "unspecified-bg")))
     ;; tmux から呼ばれたとき、GUI の Emacs を前面に出す
     (if (display-graphic-p)
 	(ignore-errors (select-frame-set-input-focus (selected-frame))))

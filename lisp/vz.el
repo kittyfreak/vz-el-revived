@@ -1,6 +1,6 @@
 ;;; -*- Emacs-Lisp -*-
 ;;; vz.el --- Vz-like commands for Mule
-;;; version 0.7.4+rev0.1   (2026.12.01, vz-el-revived)
+;;; version 0.7.4+rev0.2   (2026.12.01, vz-el-revived)
 ;;;   原作: version 0.7.4   (96.1.16)
 ;;;
 ;;; Copyright (C) 1994, 1995, 1996
@@ -41,7 +41,7 @@
 ;;;     - vz-make-buffer-menu の別名先の綴り誤り(vz-bufer-menu)を修正
 ;;;     - lsh → ash、goto-line → forward-line、delete-backward-char → delete-char、
 ;;;       mapcar → mapc(戻り値未使用箇所)、save-excursion+set-buffer → with-current-buffer
-;;;     - vz-mode-version を "0.7.4+rev0.1" に変更
+;;;     - vz-mode-version を "0.7.4+rev0.1" に変更(2026.12.01 の修正で "0.7.4+rev0.2")
 
 ;; beginning of vz.el
 
@@ -89,7 +89,7 @@ nil なら英数字・記号のみ半角にする(従来の動作)。
 ;;;
 
 ;added by FURUE Hideyuki, 95.8.12
-(defconst vz-mode-version "0.7.4+rev0.1" "Vz風コマンド集vz.elのバージョン") ;modified 2026.12.01 (原作では "0.7.3" のままだった)
+(defconst vz-mode-version "0.7.4+rev0.2" "Vz風コマンド集vz.elのバージョン") ;modified 2026.12.01 (原作では "0.7.3" のままだった)
 
 (defvar vz-mode-syntax-table nil "Vz風キーバインドモードのsyntax-table
 ※これを用いてEmacsのワードを定義しているわけではない")
